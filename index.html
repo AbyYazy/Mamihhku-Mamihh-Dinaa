@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f5">
+  <title>Untuk Mamihh 💗</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+    :root{--pink:#f48fb1;--deep:#bd4778;--ink:#60384b;--cream:#fff8fa}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;font-family:'DM Sans',sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 15%,#ffe0eb 0,transparent 30%),radial-gradient(circle at 85% 75%,#f9d8ec 0,transparent 32%),linear-gradient(135deg,#fff9fb,#fff0f5);overflow-x:hidden}
+    .sparkles span{position:fixed;z-index:0;color:#ed9cba;opacity:.55;animation:float 8s ease-in-out infinite;pointer-events:none}
+    .sparkles span:nth-child(1){top:12%;left:8%;font-size:25px}.sparkles span:nth-child(2){top:22%;right:10%;font-size:18px;animation-delay:1s}.sparkles span:nth-child(3){bottom:16%;left:12%;font-size:30px;animation-delay:2s}.sparkles span:nth-child(4){bottom:25%;right:8%;font-size:22px;animation-delay:3s}
+    @keyframes float{50%{transform:translateY(-18px) rotate(12deg)}}
+    main{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:32px 16px}
+    .card{width:min(100%,650px);padding:clamp(28px,6vw,54px);text-align:center;background:rgba(255,255,255,.76);border:1px solid rgba(255,255,255,.9);border-radius:30px;box-shadow:0 24px 70px rgba(172,91,126,.15);backdrop-filter:blur(12px)}
+    .eyebrow{display:inline-block;padding:8px 14px;border-radius:99px;background:#fff0f5;color:var(--deep);font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+    h1{font:700 clamp(42px,9vw,68px)/1.08 'Playfair Display',serif;margin:20px 0 10px;color:#a83f70}
+    .subtitle{font-size:15px;line-height:1.7;color:#936b7d;margin:0 auto 28px;max-width:440px}
+    .heart{font-size:40px;display:inline-block;animation:beat 1.4s infinite}
+    @keyframes beat{50%{transform:scale(1.16)}}
+    .quote-box{min-height:145px;display:grid;place-items:center;padding:25px 22px;margin:24px 0;background:linear-gradient(135deg,#fff4f8,#fffafd);border:1px solid #f9dce8;border-radius:22px}
+    #line{font:600 clamp(19px,4vw,25px)/1.55 'Playfair Display',serif;color:#78445b;transition:opacity .2s}
+    .buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    button{border:0;border-radius:99px;padding:14px 22px;font:700 14px 'DM Sans',sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
+    button:hover{transform:translateY(-3px);box-shadow:0 9px 22px #d98bab55}
+    .primary{background:linear-gradient(135deg,#f5a2bf,#e779a3);color:white}
+    .secondary{background:#fff0f5;color:#a84c75;border:1px solid #f4cddd}
+    .note{margin-top:28px;font-size:12px;color:#b18a9b}
+    .footer-heart{color:#e779a3}
+    @media(max-width:420px){.card{border-radius:24px}.quote-box{min-height:160px}}
+  </style>
+</head>
+<body>
+  <div class="sparkles" aria-hidden="true"><span>♡</span><span>✦</span><span>♡</span><span>✧</span></div>
+  <main>
+    <section class="card">
+      <div class="eyebrow">a little something for you</div>
+      <div class="heart" aria-hidden="true">💗</div>
+      <h1>Hai, Mamihh!</h1>
+      <p class="subtitle">Katanya hari biasa bisa jadi istimewa. Mungkin karena ada seseorang yang namanya selalu berhasil bikin hari terasa lebih manis.</p>
+      <div class="quote-box" aria-live="polite">
+        <div id="line">“Mamihh tahu nggak? Kalau senyum itu tugas, Mamihh pasti sudah jadi alasan banyak orang semangat.”</div>
+      </div>
+      <div class="buttons">
+        <button class="primary" id="next">Kasih gombalan lagi ✨</button>
+        <button class="secondary" id="surprise">Pesan spesial 💌</button>
+      </div>
+      <p class="note">Dibuat dengan sedikit kode, banyak kreativitas, dan <span class="footer-heart">♡</span></p>
+    </section>
+  </main>
+  <script>
+    const lines = [
+      '“Mamihh tahu nggak? Kalau senyum itu tugas, Mamihh pasti sudah jadi alasan banyak orang semangat.”',
+      '“Kalau bintang bisa dihitung, rasa kagum ini tetap nggak akan ada habisnya.”',
+      '“Aku bukan fotografer, tapi momen sederhana bareng Mamihh rasanya selalu pantas disimpan.”',
+      '“Kalau bahagia punya alamat, semoga salah satu jalannya selalu menuju Mamihh.”',
+      '“Cuaca boleh berubah-ubah, tapi semoga hal baik selalu menemukan Mamihh.”',
+      '“Kopi memang bisa bikin melek, tapi obrolan seru sama Mamihh bisa bikin lupa waktu.”',
+      '“Kalau setiap hal manis punya nama, mungkin namanya Mamihh.”'
+    ];
+    const line = document.getElementById('line');
+    let last = 0;
+    document.getElementById('next').addEventListener('click', () => {
+      let next = Math.floor(Math.random() * lines.length);
+      if (lines.length > 1) while (next === last) next = Math.floor(Math.random() * lines.length);
+      last = next;
+      line.style.opacity = 0;
+      setTimeout(() => { line.textContent = lines[next]; line.style.opacity = 1; }, 180);
+    });
+    document.getElementById('surprise').addEventListener('click', () => {
+      line.style.opacity = 0;
+      setTimeout(() => {
+        line.textContent = '“Mamihh, semoga hari ini dipenuhi hal-hal kecil yang bikin tersenyum. Jangan lupa istirahat, jaga diri, dan tetap jadi diri sendiri yang luar biasa. 💗”';
+        line.style.opacity = 1;
+      }, 180);
+    });
+  </script>
+</body>
+</html>
